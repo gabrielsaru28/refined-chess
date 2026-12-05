@@ -81,8 +81,9 @@ function pieceSvg(piece) {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
+/* single quotes: these go inside style="..." attributes (the encoded SVG contains no ') */
 const PIECE_URL = [];
-for (let p = 0; p < 12; p++) PIECE_URL[p] = `url("${pieceSvg(p)}")`;
+for (let p = 0; p < 12; p++) PIECE_URL[p] = `url('${pieceSvg(p)}')`;
 
 /* ======================================================================== */
 /*  State                                                                   */
