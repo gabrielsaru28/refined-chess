@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refined Chess</title>
+<meta name="description" content="Play chess against Refined, an alpha-beta engine written in C, running in your browser with WebAssembly.">
+<meta name="theme-color" content="#16181d">
+<link rel="icon" id="favicon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <section class="board-area">
+    <div class="eval-bar" id="evalBar" title="Evaluation">
+      <div class="eval-fill" id="evalFill"></div>
+      <span class="eval-label" id="evalLabel"></span>
+    </div>
+    <div class="board" id="board">
+      <div class="squares" id="squares"></div>
+      <svg class="arrows" id="arrows" viewBox="0 0 8 8" aria-hidden="true">
+        <defs>
+          <marker id="arrowHead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10Z" fill="rgba(21,120,27,0.85)"/>
+          </marker>
+        </defs>
+        <line id="hintArrow" x1="0" y1="0" x2="0" y2="0" stroke="rgba(21,120,27,0.85)" stroke-width="0.16" stroke-linecap="round" marker-end="url(#arrowHead)" visibility="hidden"/>
+      </svg>
+      <div class="pieces" id="pieces"></div>
+      <div class="promo" id="promo" hidden><div class="opts" id="promoOpts"></div></div>
+      <div class="overlay" id="overlay" hidden>
+        <div class="card result">
+          <h2 id="ovTitle"></h2>
+          <p id="ovSub"></p>
+          <div class="row">
+            <button class="btn primary" id="ovNew">New Game</button>
+            <button class="btn" id="ovClose">View Board</button>
+          </div>
+        </div>
+      </div>
+      <div class="loading" id="loading"><span id="loadingText">Loading engine…</span></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <header class="brand">
+      <h1>Refined Chess</h1>
+      <a id="sourceLink" href="#" hidden>Source</a>
+    </header>
+
+    <div class="player" id="playerTop"></div>
+
+    <div class="card status">
+      <div class="status-line"><span class="status-dot" id="statusDot"></span><span id="statusText">Loading…</span></div>
+      <div class="eval-line"><span class="eval-big" id="evalBig">—</span><span class="stats" id="stats"></span></div>
+      <div class="pv" id="pv"></div>
+    </div>
+
+    <div class="card moves" id="moveList"></div>
+
+    <div class="player" id="playerBottom"></div>
+
+    <div class="controls">
+      <div class="btn-row">
+        <button class="btn" id="btnNew" title="New game (Ctrl+N)">New Game</button>
+        <button class="btn" id="btnUndo" title="Take back (Ctrl+Z)">Undo</button>
+        <button class="btn" id="btnFlip" title="Flip board (F)">Flip</button>
+        <button class="btn" id="btnHint" title="Hint (H)">Hint</button>
+      </div>
+      <div class="setting">
+        <span class="label">Play as</span>
+        <div class="seg">
+          <button class="btn" id="btnWhite">White</button>
+          <button class="btn" id="btnBlack">Black</button>
+        </div>
+      </div>
+      <div class="setting">
+        <span class="label">Strength</span>
+        <div class="stepper">
+          <button class="btn" id="lvlDown" aria-label="Weaker">−</button>
+          <span id="lvlName"></span>
+          <button class="btn" id="lvlUp" aria-label="Stronger">+</button>
+        </div>
+      </div>
+    </div>
+    <footer class="keys">Ctrl+N new · Ctrl+Z undo · F flip · H hint · Esc cancel</footer>
+  </aside>
+</main>
+<script src="refined.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
